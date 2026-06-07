@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подготовка к родам — ГКБ №15 им. О.М. Филатова</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #3aaa94;
+    --teal-dark: #0f6e56;
+    --teal-light: #e1f5ee;
+    --teal-mid: #9fe1cb;
+    --teal-xlight: #f0fbf7;
+    --text: #1a2e29;
+    --text-mid: #3d5c55;
+    --text-light: #6b8e87;
+    --white: #ffffff;
+    --border: #c5e8e0;
+    --warn: #e8542a;
+    --warn-light: #fff3ef;
+    --amber: #e09020;
+    --amber-light: #fff8ed;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(15,110,86,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: #f4faf8;
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 2px solid var(--teal);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(15,110,86,0.08);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .logo-svg {
+    width: 48px;
+    height: 48px;
+  }
+  .hospital-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .page-title-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--text);
+    font-weight: 600;
+    margin-left: auto;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    padding: 0 16px;
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tab-btn:hover { color: var(--teal); }
+  .tab-btn.active {
+    color: var(--teal-dark);
+    border-bottom-color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-head {
+    margin-bottom: 24px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--teal-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .card p { color: var(--text-mid); margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* COMPARISON TABLE */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .compare-card.true-labor {
+    border-color: var(--teal);
+  }
+  .compare-card.false-labor {
+    border-color: #c8d8d5;
+  }
+  .compare-header {
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .compare-header.true { background: var(--teal); color: white; }
+  .compare-header.false { background: #e8f0ee; color: var(--text-mid); }
+  .compare-body { padding: 16px 18px; }
+  .compare-row {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row .prop {
+    font-weight: 600;
+    color: var(--text);
+    min-width: 80px;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  /* TRACKER */
+  .tracker-wrap {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 2px solid var(--teal);
+    box-shadow: 0 6px 30px rgba(15,110,86,0.12);
+    overflow: hidden;
+  }
+  .tracker-header {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+    padding: 20px 24px;
+    color: white;
+  }
+  .tracker-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .tracker-sub {
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .tracker-body {
+    padding: 24px;
+  }
+
+  /* Timer Display */
+  .timer-display {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .timer-big {
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--teal-dark);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: 6px;
+    letter-spacing: -2px;
+  }
+  .timer-label {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+
+  /* Contraction button */
+  .contraction-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+  }
+  .btn-start {
+    background: var(--teal);
+    color: white;
+    box-shadow: 0 4px 16px rgba(58,170,148,0.4);
+  }
+  .btn-start:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .btn-start:active { transform: translateY(0); }
+  .btn-stop {
+    background: var(--warn);
+    color: white;
+    box-shadow: 0 4px 16px rgba(232,84,42,0.35);
+  }
+  .btn-stop:hover { background: #c94420; transform: translateY(-1px); }
+  .btn-reset {
+    background: none;
+    color: var(--text-light);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Raleway', sans-serif;
+    width: 100%;
+    transition: all 0.15s;
+  }
+  .btn-reset:hover { color: var(--teal-dark); border-color: var(--teal); }
+
+  /* Stats */
+  .tracker-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+  }
+  .stat-box {
+    background: var(--teal-xlight);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    line-height: 1.2;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  /* Alert box */
+  .tracker-alert {
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+    margin-bottom: 16px;
+  }
+  .tracker-alert.warn {
+    background: var(--warn-light);
+    border: 1px solid #f0b09a;
+    color: #8b2800;
+    display: block;
+  }
+  .tracker-alert.go {
+    background: #fff8e6;
+    border: 1px solid #f0cc7a;
+    color: #6b4400;
+    display: block;
+  }
+  .tracker-alert.ready {
+    background: var(--teal-light);
+    border: 1px solid var(--teal-mid);
+    color: var(--teal-dark);
+    display: block;
+  }
+
+  /* Log table */
+  .log-header {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+  .log-table { width: 100%; border-collapse: collapse; }
+  .log-table th {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 6px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .log-table td {
+    padding: 8px 8px;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f8f6;
+    color: var(--text-mid);
+  }
+  .log-table tr:last-child td { border-bottom: none; }
+  .log-num { font-weight: 700; color: var(--teal-dark); }
+  .log-empty {
+    text-align: center;
+    color: var(--text-light);
+    padding: 24px;
+    font-size: 14px;
+  }
+
+  /* BADGE TAGS */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-teal { background: var(--teal-light); color: var(--teal-dark); }
+  .badge-warn { background: var(--warn-light); color: var(--warn); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+
+  /* INFO BLOCKS */
+  .info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 550px) {
+    .info-row { grid-template-columns: 1fr; }
+  }
+  .info-cell {
+    background: var(--teal-xlight);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .info-cell-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 6px;
+  }
+  .info-cell p { font-size: 13px; color: var(--text-mid); margin: 0; }
+
+  /* DANGER BOX */
+  .danger-box {
+    background: #fff2f0;
+    border: 2px solid #f0b09a;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .danger-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--warn);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .danger-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .danger-box li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0d5ce;
+    font-size: 14px;
+    color: #6b2200;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .danger-box li:last-child { border-bottom: none; }
+  .danger-box li::before {
+    content: '⚠';
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .amber-box {
+    background: var(--amber-light);
+    border: 1.5px solid #f0d090;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .amber-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .amber-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .amber-box li {
+    padding: 7px 0;
+    border-bottom: 1px solid #f0e0a0;
+    font-size: 14px;
+    color: #5a3800;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .amber-box li:last-child { border-bottom: none; }
+  .amber-box li::before {
+    content: '→';
+    flex-shrink: 0;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  /* PHONE BLOCK */
+  .phone-block {
+    background: var(--teal);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .phone-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+  .phone-block h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .phone-block p {
+    font-size: 13px;
+    opacity: 0.85;
+    margin: 0;
+  }
+  .phone-num {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin-bottom: 20px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--teal-mid);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -26px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--teal);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--teal-mid);
+  }
+  .timeline-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 4px;
+  }
+  .timeline-text {
+    font-size: 14px;
+    color: var(--text-mid);
+  }
+
+  /* HOME PAGE */
+  .home-hero {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, #5ccbb0 100%);
+    border-radius: 20px;
+    padding: 32px;
+    color: white;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .home-hero::after {
+    content: '♥';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    opacity: 0.12;
+    line-height: 1;
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+    margin-bottom: 8px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    max-width: 380px;
+  }
+  .hero-text {
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  .nav-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 480px) {
+    .nav-cards { grid-template-columns: 1fr; }
+  }
+  .nav-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .nav-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 4px 20px rgba(58,170,148,0.15);
+    transform: translateY(-2px);
+  }
+  .nav-card-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .nav-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .nav-card-desc {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* Water colors */
+  .water-card {
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid transparent;
+  }
+  .water-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  .water-info { flex: 1; }
+  .water-name { font-weight: 700; font-size: 14px; }
+  .water-desc { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+
+  /* Status indicator */
+  .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Pulse animation for active contraction */
+  @keyframes contraction-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(232,84,42,0.4); }
+    70% { box-shadow: 0 0 0 12px rgba(232,84,42,0); }
+    100% { box-shadow: 0 0 0 0 rgba(232,84,42,0); }
+  }
+  .btn-stop.active-pulse {
+    animation: contraction-pulse 1.5s infinite;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <!-- GKB 15 logo SVG (teal version) -->
+      <svg class="logo-svg" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg">
+        <!-- Heart with M inside -->
+        <g transform="translate(4,2)">
+          <!-- Heart shape -->
+          <path d="M26,42 C26,42 4,30 4,16 C4,9 9,4 16,4 C20,4 24,7 26,10 C28,7 32,4 36,4 C43,4 48,9 48,16 C48,30 26,42 26,42 Z"
+                fill="none" stroke="#3aaa94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Circle around heart -->
+          <circle cx="26" cy="24" r="22" fill="none" stroke="#3aaa94" stroke-width="2.5"/>
+          <!-- M letter -->
+          <text x="26" y="29" font-family="Arial" font-size="14" font-weight="700" fill="#3aaa94"
+                text-anchor="middle">М</text>
+        </g>
+        <!-- 15 -->
+        <g transform="translate(56,4)">
+          <text x="0" y="36" font-family="'Playfair Display', Georgia, serif" font-size="38" font-weight="400"
+                fill="#3aaa94">15</text>
+          <!-- Small decorative element -->
+          <path d="M2,40 Q25,38 48,40" fill="none" stroke="#3aaa94" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div>
+        <div class="hospital-name">Городская клиническая<br>больница №15 им. О.М. Филатова</div>
+      </div>
+    </div>
+    <div class="page-title-header">Подготовка к родам</div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="showTab('home')">Главная</button>
+    <button class="tab-btn" onclick="showTab('forerunners')">Предвестники</button>
+    <button class="tab-btn" onclick="showTab('contractions')">Схватки</button>
+    <button class="tab-btn" onclick="showTab('tracker')">Трекер схваток</button>
+    <button class="tab-btn" onclick="showTab('waters')">Воды и пробка</button>
+    <button class="tab-btn" onclick="showTab('when')">Когда в роддом</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- HOME -->
+  <div class="section active" id="section-home">
+    <div class="home-hero">
+      <div class="hero-label">ГКБ №15 им. О.М. Филатова · Роддом</div>
+      <div class="hero-title">Готовимся к рождению вашего малыша</div>
+      <div class="hero-text">Всё, что нужно знать о предвестниках родов, схватках, водах и слизистой пробке — простым языком.</div>
+    </div>
+
+    <div style="margin-bottom:16px">
+      <div class="section-label">Разделы</div>
+    </div>
+
+    <div class="nav-cards">
+      <div class="nav-card" onclick="showTab('forerunners')">
+        <span class="nav-card-icon">🌸</span>
+        <div class="nav-card-title">Предвестники родов</div>
+        <div class="nav-card-desc">Первые признаки приближения родов за 2–4 недели</div>
+      </div>
+      <div class="nav-card" onclick="showTab('contractions')">
+        <span class="nav-card-icon">⏱</span>
+        <div class="nav-card-title">Схватки</div>
+        <div class="nav-card-desc">Чем тренировочные отличаются от настоящих</div>
+      </div>
+      <div class="nav-card" onclick="showTab('tracker')">
+        <span class="nav-card-icon">📊</span>
+        <div class="nav-card-title">Трекер схваток</div>
+        <div class="nav-card-desc">Отслеживайте интервал и длительность схваток</div>
+      </div>
+      <div class="nav-card" onclick="showTab('waters')">
+        <span class="nav-card-icon">💧</span>
+        <div class="nav-card-title">Воды и пробка</div>
+        <div class="nav-card-desc">Слизистая пробка, воды и что считать нормой</div>
+      </div>
+      <div class="nav-card" onclick="showTab('when')" style="grid-column: span 2;">
+        <span class="nav-card-icon">🚗</span>
+        <div class="nav-card-title">Когда ехать в роддом</div>
+        <div class="nav-card-desc">Конкретные ситуации, требующие немедленного обращения в ГКБ №15</div>
+      </div>
+    </div>
+
+    <div class="phone-block">
+      <div class="phone-icon">📞</div>
+      <div>
+        <h3>Роддом ГКБ №15 им. О.М. Филатова</h3>
+        <p>Москва, ул. Вешняковская, д. 23</p>
+        <div class="phone-num">8 (495) 375-74-46</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORERUNNERS -->
+  <div class="section" id="section-forerunners">
+    <div class="section-head">
+      <div class="section-label">Раздел 1</div>
+      <div class="section-title">Предвестники родов</div>
+      <div class="section-subtitle">Организм начинает готовиться к родам за 2–4 недели. Предвестники — это нормальные изменения, не требующие экстренного обращения к врачу.</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">Опущение живота <span class="badge badge-teal">за 2–4 недели</span></div>
+        <div class="timeline-text">Головка плода опускается в полость малого таза. Вам станет легче дышать, но появятся давление внизу живота и учащённое мочеиспускание.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">Изменение слизистой шейки матки</div>
+        <div class="timeline-text">Шейка матки размягчается, укорачивается и начинает раскрываться. Оценивает только врач при осмотре.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">Отхождение слизистой пробки <span class="badge badge-amber">за 1–3 суток</span></div>
+        <div class="timeline-text">Из влагалища может выйти сгусток слизи — прозрачный, белёсый или с прожилками крови. Это нормально. Подробнее — в разделе «Воды и пробка».</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">Тренировочные схватки Брэкстона-Хикса</div>
+        <div class="timeline-text">Нерегулярные безболезненные или слабоболезненные напряжения матки. Не имеют ритма, проходят самостоятельно. Подробнее — в разделе «Схватки».</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">Изменения в поведении и самочувствии</div>
+        <div class="timeline-text">Снижение массы тела на 1–2 кг, усиление аппетита или, напротив, его потеря, нестабильность настроения, повышенная утомляемость или, наоборот, приступы активности («гнездование»).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-title">Снижение активности плода</div>
+        <div class="timeline-text">Незадолго до родов малыш может двигаться чуть меньше — ему тесно. Но если движений нет несколько часов — обратитесь к врачу.</div>
+      </div>
+    </div>
+
+    <div class="amber-box" style="margin-top:8px">
+      <div class="amber-title">⚡ Важно понимать</div>
+      <ul>
+        <li>Предвестники не означают, что роды начнутся прямо сейчас</li>
+        <li>Некоторые признаки появляются раньше, некоторые позже — это индивидуально</li>
+        <li>Отсутствие предвестников не означает, что что-то идёт не так</li>
+        <li>При любых сомнениях звоните в роддом ГКБ №15</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CONTRACTIONS -->
+  <div class="section" id="section-contractions">
+    <div class="section-head">
+      <div class="section-label">Раздел 2</div>
+      <div class="section-title">Схватки</div>
+      <div class="section-subtitle">Главный признак начала родов — регулярные схватки. Научитесь отличать тренировочные от настоящих.</div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card true-labor">
+        <div class="compare-header true">✓ Настоящие схватки</div>
+        <div class="compare-body">
+          <div class="compare-row">
+            <span class="prop">Ритм</span>
+            <span>Регулярные, с нарастающей частотой</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Интервал</span>
+            <span>Укорачивается с течением времени</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Длительность</span>
+            <span>Нарастает: 20–30 сек → 60–90 сек</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Интенсивность</span>
+            <span>Постепенно усиливается</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Положение</span>
+            <span>Не проходят от смены позы или ходьбы</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Ощущения</span>
+            <span>Боль / давление в спине, пояснице, внизу живота</span>
+          </div>
+        </div>
+      </div>
+      <div class="compare-card false-labor">
+        <div class="compare-header false">~ Тренировочные (Брэкстона-Хикса)</div>
+        <div class="compare-body">
+          <div class="compare-row">
+            <span class="prop">Ритм</span>
+            <span>Нерегулярные, хаотичные</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Интервал</span>
+            <span>Не меняется или увеличивается</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Длительность</span>
+            <span>30–60 секунд, не нарастает</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Интенсивность</span>
+            <span>Не усиливается</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Положение</span>
+            <span>Проходят при смене позы, ходьбе, отдыхе</span>
+          </div>
+          <div class="compare-row">
+            <span class="prop">Ощущения</span>
+            <span>Напряжение, дискомфорт — не выраженная боль</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">📏</div>Правило 5-1-1</div>
+      <p>Классический ориентир для первородящих: пора ехать в роддом, когда схватки идут <strong>каждые 5 минут, длятся по 1 минуте, и так продолжается уже 1 час.</strong></p>
+      <p>Для повторнородящих критерий — каждые <strong>7–10 минут</strong>, так как роды протекают быстрее.</p>
+    </div>
+
+    <div class="info-row">
+      <div class="info-cell">
+        <div class="info-cell-title">Фазы родовой деятельности</div>
+        <p><strong>Латентная фаза:</strong> схватки каждые 15–20 мин, длительность 30–40 сек. Раскрытие до 4 см.</p>
+        <p style="margin-top:8px"><strong>Активная фаза:</strong> каждые 3–5 мин, по 45–60 сек. Раскрытие 4–8 см.</p>
+        <p style="margin-top:8px"><strong>Транзиторная фаза:</strong> каждые 2–3 мин, по 60–90 сек. Раскрытие до 10 см.</p>
+      </div>
+      <div class="info-cell">
+        <div class="info-cell-title">Как справляться со схватками</div>
+        <p>• Дышите глубоко и ровно во время схватки</p>
+        <p>• Меняйте позы: сидя на мяче, на четвереньках, стоя</p>
+        <p>• Тепло на поясницу снимает боль в спине</p>
+        <p>• Массаж поясницы помогает партнёру участвовать</p>
+        <p>• Между схватками отдыхайте и берегите силы</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACKER -->
+  <div class="section" id="section-tracker">
+    <div class="section-head">
+      <div class="section-label">Раздел 3</div>
+      <div class="section-title">Трекер схваток</div>
+      <div class="section-subtitle">Нажмите кнопку в начале схватки и в конце. Трекер рассчитает длительность и интервал.</div>
+    </div>
+
+    <div class="tracker-wrap">
+      <div class="tracker-header">
+        <div class="tracker-title">⏱ Подсчёт схваток</div>
+        <div class="tracker-sub">Отслеживайте регулярность и длительность</div>
+      </div>
+      <div class="tracker-body">
+
+        <div class="timer-display">
+          <div class="timer-big" id="timer-display">0:00</div>
+          <div class="timer-label" id="timer-status-text">Нажмите при начале схватки</div>
+        </div>
+
+        <div id="tracker-alert" class="tracker-alert"></div>
+
+        <button class="contraction-btn btn-start" id="main-btn" onclick="handleContraction()">
+          СХВАТКА НАЧАЛАСЬ
+        </button>
+        <button class="btn-reset" onclick="resetTracker()">Сбросить всё</button>
+
+        <div class="tracker-stats">
+          <div class="stat-box">
+            <div class="stat-val" id="stat-count">0</div>
+            <div class="stat-lbl">Схваток</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-duration">—</div>
+            <div class="stat-lbl">Длит. посл.</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="stat-interval">—</div>
+            <div class="stat-lbl">Интервал</div>
+          </div>
+        </div>
+
+        <div class="log-header">История схваток</div>
+        <table class="log-table" id="log-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Начало</th>
+              <th>Длительность</th>
+              <th>Интервал</th>
+            </tr>
+          </thead>
+          <tbody id="log-body">
+            <tr><td colspan="4" class="log-empty">Схватки ещё не зафиксированы</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATERS -->
+  <div class="section" id="section-waters">
+    <div class="section-head">
+      <div class="section-label">Раздел 4</div>
+      <div class="section-title">Воды и слизистая пробка</div>
+      <div class="section-subtitle">Два важных события накануне родов: отхождение слизистой пробки и излитие околоплодных вод.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-icon">🍯</div>Слизистая пробка</div>
+      <p>На протяжении всей беременности канал шейки матки закрыт слизистой пробкой — она защищает матку от инфекций. Перед родами шейка размягчается и начинает раскрываться, и пробка выходит.</p>
+      <p style="margin-top:8px"><strong>Как выглядит:</strong> сгусток слизи, похожий на густой гель — от прозрачного до желтоватого или розового. Могут быть прожилки крови (небольшое количество — это нормально).</p>
+      <p style="margin-top:8px"><strong>Когда:</strong> за 1–3 суток до родов, иногда в самом начале родовой деятельности. Может выйти сразу или постепенно, по частям.</p>
+      <p style="margin-top:8px"><strong>Что делать:</strong> позвонить в роддом и сообщить об этом врачу. Как правило, если схваток нет и воды не отошли, сразу ехать необязательно — по согласованию с врачом.</p>
+    </div>
+
+    <div class="card" style="margin-top:4px">
+      <div class="card-title"><div class="card-icon">💧</div>Околоплодные воды — что это</div>
+      <p>Плодный пузырь заполнен амниотической жидкостью. Воды защищают малыша от толчков, поддерживают постоянную температуру и участвуют в обмене веществ.</p>
+      <p style="margin-top:8px">Воды могут отойти <strong>до начала схваток</strong> (преждевременное излитие вод) или <strong>на фоне активных схваток</strong>. В норме это происходит при полном или почти полном раскрытии шейки.</p>
+    </div>
+
+    <div style="margin: 20px 0 10px; font-size: 15px; font-weight: 700; color: var(--text);">Цвет околоплодных вод — что важно знать</div>
+
+    <div class="water-card" style="background:#f0fbf7; border-color: #b8e8d8;">
+      <div class="water-swatch" style="background:#d0f0e8;"></div>
+      <div class="water-info" style="color: var(--teal-dark);">
+        <div class="water-name">Прозрачные или слегка мутные</div>
+        <div class="water-desc">Норма. Воды могут иметь слабый запах, иногда с примесью слизи. Нужно ехать в роддом.</div>
+      </div>
+      <span class="badge badge-teal">Норма</span>
+    </div>
+
+    <div class="water-card" style="background:#fff8f0; border-color: #f0d8b0;">
+      <div class="water-swatch" style="background:#f0d890;"></div>
+      <div class="water-info" style="color: #6b4400;">
+        <div class="water-name">Желтоватые</div>
+        <div class="water-desc">Могут быть вариантом нормы. Сообщите врачу при поступлении.</div>
+      </div>
+      <span class="badge badge-amber">Сообщить врачу</span>
+    </div>
+
+    <div class="water-card" style="background:#fff2f0; border-color: #f0b8a8;">
+      <div class="water-swatch" style="background:#e8a080;"></div>
+      <div class="water-info" style="color: #6b1800;">
+        <div class="water-name">Зелёные или коричневые (с меконием)</div>
+        <div class="water-desc">Признак возможного неблагополучия плода. Ехать в роддом немедленно!</div>
+      </div>
+      <span class="badge badge-warn">Срочно!</span>
+    </div>
+
+    <div class="water-card" style="background:#fff0f0; border-color: #f0a0a0;">
+      <div class="water-swatch" style="background:#e06060;"></div>
+      <div class="water-info" style="color: #5a0000;">
+        <div class="water-name">Красные или с обильной кровью</div>
+        <div class="water-desc">Требует экстренной медицинской помощи. Вызвать скорую!</div>
+      </div>
+      <span class="badge badge-warn">Скорая!</span>
+    </div>
+
+    <div class="danger-box" style="margin-top:20px">
+      <div class="danger-title">⚠ Преждевременное излитие вод (ПРИВ)</div>
+      <ul>
+        <li>Воды отошли до 37-й недели беременности — вызвать скорую немедленно</li>
+        <li>Воды отошли до начала схваток при доношенной беременности — ехать в роддом в течение 1–2 часов</li>
+        <li>Подтекание вод (постоянно влажное бельё) — обратиться в роддом в тот же день</li>
+        <li>Помните: после отхождения вод пуповина может выпасть — не вставайте и вызывайте скорую, если это произошло</li>
+      </ul>
+    </div>
+
+    <div class="card" style="background: var(--teal-xlight); border-color: var(--teal-mid);">
+      <div class="card-title" style="color: var(--teal-dark);">💡 Как отличить подтекание вод от выделений</div>
+      <p>Воды: <strong>бесцветные или слегка мутные</strong>, без запаха или с лёгким характерным запахом, выделяются непрерывно при движении и кашле.</p>
+      <p style="margin-top:8px">Выделения: белёсые или кремовые, вязкие, не нарастают при движении.</p>
+      <p style="margin-top:8px">При сомнении — <strong>всегда обратитесь в роддом</strong>. Там проведут тест на подтекание вод за несколько минут.</p>
+    </div>
+  </div>
+
+  <!-- WHEN -->
+  <div class="section" id="section-when">
+    <div class="section-head">
+      <div class="section-label">Раздел 5</div>
+      <div class="section-title">Когда ехать в роддом</div>
+      <div class="section-subtitle">Ориентируйтесь на конкретные признаки. При любом сомнении — звоните нам, не ждите.</div>
+    </div>
+
+    <div class="danger-box">
+      <div class="danger-title">🚑 Вызвать скорую немедленно</div>
+      <ul>
+        <li>Кровотечение из половых путей (обильное, алая кровь)</li>
+        <li>Резкая боль в животе, не проходящая между схватками — "доскообразный живот"</li>
+        <li>Воды отошли до 37-й недели</li>
+        <li>Выпадение петли пуповины или частей тела плода</li>
+        <li>Потеря сознания, судороги</li>
+        <li>Отсутствие движений плода более 6 часов (при нормально развивающейся беременности)</li>
+        <li>Резкое ухудшение самочувствия: сильная головная боль, нарушение зрения ("мушки"), боль в правом подреберье — признаки тяжёлой преэклампсии</li>
+      </ul>
+    </div>
+
+    <div class="danger-box" style="background:#fffbf0; border-color:#f0d890; margin-top:0;">
+      <div class="danger-title" style="color:#a06000;">🚗 Ехать в роддом в течение часа</div>
+      <ul style="list-style:none;">
+        <li style="border-color:#f0e090; color:#5a3800;">Регулярные схватки каждые 5 минут, длятся по 1 минуте, и так уже час (правило 5-1-1)</li>
+        <li style="border-color:#f0e090; color:#5a3800;">Воды отошли при доношенной беременности (даже без схваток)</li>
+        <li style="border-color:#f0e090; color:#5a3800;">Отошла слизистая пробка с обильными кровянистыми выделениями</li>
+        <li style="border-color:#f0e090; color:#5a3800;">Резкое усиление отёков ног и рук за несколько часов</li>
+      </ul>
+    </div>
+
+    <div class="amber-box">
+      <div class="amber-title">📞 Позвонить и проконсультироваться</div>
+      <ul>
+        <li>Отошла слизистая пробка (без схваток и вод)</li>
+        <li>Подозрение на подтекание вод (постоянно влажное бельё)</li>
+        <li>Нерегулярные схватки, длящиеся несколько часов</li>
+        <li>Снижение движений плода (меньше 10 за 2 часа)</li>
+        <li>Любая тревога или сомнение — лучше позвонить лишний раз</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:4px">
+      <div class="card-title"><div class="card-icon">📋</div>Что взять с собой в роддом</div>
+      <p>Приготовьте сумку заранее — на сроке 36–37 недель. Обычно нужны: паспорт, полис ОМС, обменная карта, результаты анализов. Уточните перечень в ГКБ №15 заранее.</p>
+    </div>
+
+    <div class="phone-block">
+      <div class="phone-icon">📞</div>
+      <div>
+        <h3>Роддом ГКБ №15 им. О.М. Филатова</h3>
+        <p>Москва, ул. Вешняковская, д. 23</p>
+        <div class="phone-num">8 (495) 375-74-46</div>
+        <p style="margin-top:6px; font-size:12px; opacity:0.8">При экстренной ситуации — 103 (скорая помощь)</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// TAB SWITCHING
+function showTab(tabId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + tabId).classList.add('active');
+  const tabs = ['home','forerunners','contractions','tracker','waters','when'];
+  const idx = tabs.indexOf(tabId);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// TRACKER
+let isContractionActive = false;
+let contractionStartTime = null;
+let contractionEndTime = null;
+let timerInterval = null;
+let contractions = [];
+
+function handleContraction() {
+  if (!isContractionActive) {
+    // Start contraction
+    isContractionActive = true;
+    contractionStartTime = Date.now();
+    const btn = document.getElementById('main-btn');
+    btn.textContent = 'СХВАТКА ЗАКОНЧИЛАСЬ';
+    btn.className = 'contraction-btn btn-stop active-pulse';
+    document.getElementById('timer-status-text').textContent = 'Схватка идёт...';
+    timerInterval = setInterval(updateTimer, 100);
+  } else {
+    // End contraction
+    isContractionActive = false;
+    contractionEndTime = Date.now();
+    const duration = contractionEndTime - contractionStartTime;
+    clearInterval(timerInterval);
+
+    const lastContraction = contractions[contractions.length - 1];
+    let interval = null;
+    if (lastContraction) {
+      interval = contractionStartTime - lastContraction.start;
+    }
+
+    contractions.push({
+      start: contractionStartTime,
+      end: contractionEndTime,
+      duration: duration,
+      interval: interval
+    });
+
+    const btn = document.getElementById('main-btn');
+    btn.textContent = 'СЛЕДУЮЩАЯ СХВАТКА';
+    btn.className = 'contraction-btn btn-start';
+    document.getElementById('timer-status-text').textContent = 'Ожидание следующей схватки...';
+    document.getElementById('timer-display').textContent = '0:00';
+
+    updateStats();
+    updateLog();
+    checkAlert();
+  }
+}
+
+function updateTimer() {
+  const elapsed = Date.now() - contractionStartTime;
+  document.getElementById('timer-display').textContent = formatTime(elapsed);
+}
+
+function formatTime(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const min = Math.floor(totalSec / 60);
+  const sec = totalSec % 60;
+  return min + ':' + String(sec).padStart(2, '0');
+}
+
+function formatTimestamp(ts) {
+  const d = new Date(ts);
+  const h = String(d.getHours()).padStart(2,'0');
+  const m = String(d.getMinutes()).padStart(2,'0');
+  const s = String(d.getSeconds()).padStart(2,'0');
+  return h + ':' + m + ':' + s;
+}
+
+function updateStats() {
+  document.getElementById('stat-count').textContent = contractions.length;
+  const last = contractions[contractions.length - 1];
+  if (last) {
+    document.getElementById('stat-duration').textContent = formatTime(last.duration);
+    if (last.interval !== null) {
+      document.getElementById('stat-interval').textContent = formatTime(last.interval);
+    } else {
+      document.getElementById('stat-interval').textContent = '—';
+    }
+  }
+}
+
+function updateLog() {
+  const tbody = document.getElementById('log-body');
+  if (contractions.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="log-empty">Схватки ещё не зафиксированы</td></tr>';
+    return;
+  }
+  tbody.innerHTML = '';
+  for (let i = contractions.length - 1; i >= 0; i--) {
+    const c = contractions[i];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="log-num">${i + 1}</td>
+      <td>${formatTimestamp(c.start)}</td>
+      <td>${formatTime(c.duration)}</td>
+      <td>${c.interval !== null ? formatTime(c.interval) : '—'}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+}
+
+function checkAlert() {
+  const alertEl = document.getElementById('tracker-alert');
+  if (contractions.length < 3) { alertEl.className = 'tracker-alert'; return; }
+
+  // Calculate last few intervals
+  const recent = contractions.slice(-5);
+  const intervals = recent.filter(c => c.interval !== null).map(c => c.interval);
+  const avgInterval = intervals.reduce((a,b) => a+b, 0) / intervals.length;
+  const lastDuration = contractions[contractions.length-1].duration;
+
+  const avgIntervalMin = avgInterval / 60000;
+  const lastDurationSec = lastDuration / 1000;
+
+  if (avgIntervalMin <= 5 && lastDurationSec >= 50) {
+    alertEl.className = 'tracker-alert ready';
+    alertEl.innerHTML = '🚗 <strong>Пора в роддом!</strong> Схватки каждые ~' + avgIntervalMin.toFixed(1) + ' мин, длительность ' + Math.round(lastDurationSec) + ' сек. Соответствует правилу 5-1-1.';
+  } else if (avgIntervalMin <= 8 && lastDurationSec >= 40) {
+    alertEl.className = 'tracker-alert go';
+    alertEl.innerHTML = '⚡ Схватки учащаются (~' + avgIntervalMin.toFixed(1) + ' мин). Приготовьтесь к отъезду в ГКБ №15.';
+  } else if (avgIntervalMin <= 15) {
+    alertEl.className = 'tracker-alert warn';
+    alertEl.innerHTML = '📊 Схватки каждые ~' + avgIntervalMin.toFixed(1) + ' мин. Продолжайте наблюдение. При усилении — звоните в роддом.';
+  } else {
+    alertEl.className = 'tracker-alert';
+  }
+}
+
+function resetTracker() {
+  if (contractions.length > 0 && !confirm('Сбросить все данные?')) return;
+  isContractionActive = false;
+  contractionStartTime = null;
+  contractionEndTime = null;
+  clearInterval(timerInterval);
+  contractions = [];
+  const btn = document.getElementById('main-btn');
+  btn.textContent = 'СХВАТКА НАЧАЛАСЬ';
+  btn.className = 'contraction-btn btn-start';
+  document.getElementById('timer-display').textContent = '0:00';
+  document.getElementById('timer-status-text').textContent = 'Нажмите при начале схватки';
+  document.getElementById('stat-count').textContent = '0';
+  document.getElementById('stat-duration').textContent = '—';
+  document.getElementById('stat-interval').textContent = '—';
+  document.getElementById('tracker-alert').className = 'tracker-alert';
+  document.getElementById('log-body').innerHTML = '<tr><td colspan="4" class="log-empty">Схватки ещё не зафиксированы</td></tr>';
+}
+</script>
+
+</body>
+</html>
